@@ -1,2 +1,3 @@
 class Urls:
-    MAIN_URL = "https://stellarburgers.education-services.ru"
+    MAIN_URL = "https://stellarburgers.education-services.ru/"
+    ORDER_FEED_URL = "https://stellarburgers.education-services.ru/feed"
