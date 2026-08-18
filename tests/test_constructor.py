@@ -16,7 +16,7 @@ class TestConstructor:
         order_feed_page.open_order_feed()
         constructor_page.open_constructor()
 
-        assert driver.current_url == Urls.MAIN_URL
+        assert constructor_page.get_current_url() == Urls.MAIN_URL
 
     @allure.title("Клик на 'Лента заказов' открывает страницу ленты заказов")
     def test_order_feed_link(self, driver):
@@ -26,7 +26,7 @@ class TestConstructor:
         constructor_page.open_url(Urls.MAIN_URL)
         order_feed_page.open_order_feed()
 
-        assert driver.current_url == Urls.ORDER_FEED_URL
+        assert constructor_page.get_current_url() == Urls.ORDER_FEED_URL
 
     @allure.title("Клик по ингредиенту открывает попап с деталями")
     def test_ingredient_popup_opens(self, driver):
@@ -34,7 +34,7 @@ class TestConstructor:
         page.open_url(Urls.MAIN_URL)
         page.click_ingredient()
 
-        assert page.find_element(ConstructorPageLocators.INGREDIENT_DETAILS_NAME).is_displayed()
+        assert page.check_element_visibility(ConstructorPageLocators.INGREDIENT_DETAILS_NAME)
 
     @allure.title("Попап с деталями ингредиента закрывается по крестику")
     def test_ingredient_popup_closes(self, driver):

@@ -71,5 +71,17 @@ class BasePage:
     def wait_for_text_change(self, locator, old_text):
         self.wait.until(lambda driver: self.driver.find_element(*locator).text != old_text)
 
+    @allure.step("Получить текущий URL страницы")
+    def get_current_url(self):
+        return self.driver.current_url
+
+
+    @allure.step("Проверить видимость элемента: {locator}")
+    def check_element_visibility(self, locator):
+        return self.find_element(locator).is_displayed()
+
+
+
+
 
 
