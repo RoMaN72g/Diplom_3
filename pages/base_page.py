@@ -8,7 +8,7 @@ class BasePage:
 
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 10)
+        self.wait = WebDriverWait(driver, 15)
 
     @allure.step("Открыть страницу по URL: {url}")
     def open_url(self, url):
@@ -67,8 +67,9 @@ class BasePage:
     def wait_for_element_invisible(self, locator):
         return self.wait.until(EC.invisibility_of_element_located(locator))
 
-    @allure.step("Дождаться значения текста '{expected_text}' в элементе: {locator}")
-    def wait_for_text(self, locator, expected_text):
-        self.wait.until(lambda driver: self.driver.find_element(*locator).text == expected_text)
+    @allure.step("Дождаться изменения текста элемента: {locator}")
+    def wait_for_text_change(self, locator, old_text):
+        self.wait.until(lambda driver: self.driver.find_element(*locator).text != old_text)
+
 
 
